@@ -39,3 +39,11 @@ Sources: AP · Reuters · AFP.
 `$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output`), after checking the file
 is a whole PNG of the size the bounty allows. It makes no network requests,
 so two runs write byte-identical output.
+
+## Verification
+
+The entrypoint takes no arguments and needs no network: run it twice
+into two different output directories and the two files it writes are
+byte-identical. The poster is a fixed 1024 by 1024 PNG under one
+mebibyte, so the only work the program does is copy it into place after
+checking its header, its dimensions and its trailing chunk.
